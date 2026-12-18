@@ -75,6 +75,30 @@ For example, I added my dad (not a coder, not an English speaker) to my Isomux o
 
 ![A desk in the Isomux office belonging to agent 1, whose name and conversation topic are blacked out. A ghost avatar labeled 'Dad' stands beside the desk, showing that a second person is currently viewing that agent's conversation](images/08/isomux-office-dad.png)
 
+The agent lives in my Isomux office, and my dad - who would never touch something like Claude Code or Codex - can talk to it from his desktop or phone browser.
+
+That's how he's been making improvements to his site; he's sent 50+ messages.
+
+And if he has any issues, I can step in and steer the agent.
+
+Another time, a friend pinged me: one of his agents was stuck. He's not a SWE, so the error was opaque to him.
+
+We share an Isomux office, so I opened his agent's conversation and saw he tripped some Anthropic content filter. Likely a false positive.
+
+Instead of context-switching into his problem myself, I went to one of my agents and typed:
+
+`/isomux-peer-review Sports analytics`
+
+(That's a skill that prompts an agent to review another agent's conversation and offer advice. "Sports analytics" is my friend's agent.)
+
+My agent looked at the situation and produced this:
+
+> How Nil can unblock:
+>
+> Tell Pau to run /clear (most likely fix - the flagged content is now in context, so every turn re-trips the filter), then ask again with simpler phrasing.
+
+My agent modeled (1) me, (2) my friend, (3) my friend's agent, and (4) the dynamic between all of us.
+
 ### Accessible UX
 
 Claude Code was made by engineers for engineers, and that set the tone for most agentic tools. We should rethink that (Chapters 4 and 7), starting with anthropomorphizing agents, because normies are used to working with people, not terminal sessions.[^named-agents]
@@ -97,6 +121,11 @@ There are no passwords or accounts; every browser request is gated by a session 
 6. Browser stores the cookie (`HttpOnly`, so JS can't read it) and sends it on every subsequent request.
 
 This has to be repeated for every device. Members can mint additional tokens, but only for their own devices, not for new members.
+
+The office has a Lobby:
+
+- A receptionist agent (on a free OpenCode model) to answer general Isomux questions and help new members settle in
+- A place for members who don't have access to any room
 
 Chapter 9 covers what members can reach once they are in.
 

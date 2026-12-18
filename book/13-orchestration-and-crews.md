@@ -26,6 +26,8 @@ I've been experimenting with a workflow where I talk to a single agent, "Isomux 
 
 The workers are Claude agents while the reviewers are Codex agents. This diversity covers each other's weak spots.
 
+Emergent behavior: Opus worker found his Sol reviewer unreasonable and escalated to the manager.
+
 The difference between doing this in Isomux and using subagents is that you can check on and interact with every agent involved. (The reviewers are in another room because I don't want to cycle through them when tabbing between the workers.)
 
 There are three types of agents: 1 PM, 6 workers, and 6 reviewers.
@@ -80,6 +82,10 @@ The work of turning a company AI native, then, is managing these crews as you ad
 
 ## Crews in Isomux
 
+Models are now so good that they make whatever story you tell them work.
+
+"You want us to be a town with mayors and polecats? Sure. You want us to be coworkers in an office? Yes can do. You want us to be cells in an organism? Say no more. We'll still ship what you ask."
+
 **Isomux has all the ingredients for this approach toward turning a company AI native** (the examples below will make this concrete):
 
 - Setting up crews: one room = one crew.
@@ -122,6 +128,10 @@ This is what I did:
 The setup guarantees that, anytime anything looks wrong, we get an agent looking at it within 15 minutes, with all necessary context. The agent then follows the playbook in the room system prompt.
 
 > When everything works, I rarely need to look at the room or the dashboard until I get paged.
+
+The job now is to get the thing running, and then build an agent that keeps it running without you.
+
+E.g., for [Big O Speedrun](https://bigospeedrun.com), I keep asking the agent how it's going, and it keeps answering that it doesn't need me for anything.
 
 ### Why I like having a lead agent
 

@@ -39,6 +39,16 @@ It's consistently a top most-used app on my phone:
 
 ## Three ways to make a meta-harness multi-provider
 
+In May 2026, Anthropic announced that the Claude agent SDK would no longer share the same usage pool as the Claude subscription.
+
+This made alternative Claude Code UIs ("wrappers") virtually useless, because a better UI cannot compete with the subsidized subscription costs.
+
+I canceled my subscription since I prefer to use Claude Code through Isomux. Thankfully, Isomux supports Codex too, so I was going to use only Codex from now on.
+
+The policy was set to take effect in June, but Anthropic backtracked on it at the last minute.
+
+But the lesson for people building agentic tooling stands: never rely on a single provider.
+
 Where do you draw the line between the provider and your own code?
 
 Three approaches, followed by three tools in the space:

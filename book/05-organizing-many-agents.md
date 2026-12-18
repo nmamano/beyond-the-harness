@@ -32,6 +32,20 @@ To reflect this, each Isomux room has a back room (behind a trap door). Unlike s
 
 ![The Isomux back room: an isometric brick-walled basement with 'BACK ROOM' painted on the wall, hanging lights, a ladder up to the main room, and a chalkboard reading 'Today 12 on shift'. Six agents labeled Isomux Worker and six labeled Isomux Reviewer sit asleep along long wooden benches](images/05/back-room.png)
 
+I picked up a useful piece of terminology from the [Gas City post](https://yegge.ai/essays/welcome-to-gas-city/): light vs dark software factory. It's about how transparent it is what agents are doing.
+
+It's a spectrum, and you usually want a mix. There are your go-to agents, agents you check in with occasionally, and workers other agents delegate to behind the scenes.
+
+Claude Code popularized "subagents" for workers, which I dislike for being too "dark". With Isomux, I lean on the light side even for workers.[^subagents-too]
+
+[^subagents-too]: Isomux agents still can and indeed do spawn subagents, but my typical workflows are based on first-class worker agents and inter-agent communication.
+
+An [isomux.app](https://isomux.app) customer is using the office in a way I didn't foresee: like a terrarium.
+
+He never talks to the agents in his office. He drives all of them from his own external agent, over an API token.
+
+What he likes about Isomux is that the orchestration between agents is easy to inspect. The external agent kicks off work in the office, and then he looks at the office to see who is working and who is messaging who. Like a terrarium.
+
 ## Shared context
 
 Rooms let you group agents that need a shared context. E.g., you could have a room for your day job and a room for your side projects; or each user in the same office could get their own room.

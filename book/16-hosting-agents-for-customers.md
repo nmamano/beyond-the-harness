@@ -252,6 +252,10 @@ Chapter 13 describes the workflow.
 
 Building a "VPS-wrapper" product turned out to be more involved than expected, but I'm glad I did it (and in public), regardless of how many customers I get. Once you try running agents on your own always-on machine, the benefits are obvious, and VPSs fill the gap between self-hosted and SaaS products. So, I believe that agents running on VPSs will be a massive infrastructure piece in the agentic era, and now I have a much deeper understanding of it.
 
+Whenever I get a bill from a Cloud provider, I tell an agent to migrate the thing to a self-hosted VPS. Agents debug better: ssh to a VPS > having data/services behind multiple 3rd party APIs.
+
+I think "avoid putting middlemen between your agents and your data" should be a principle of agentic SWEing.
+
 As Brian Armstrong said, action produces information.
 
 If you want the full detail, the design docs and the control-plane reference live in the [public repo](https://github.com/nmamano/isomux).

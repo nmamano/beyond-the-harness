@@ -66,7 +66,8 @@ I've been having fun leaning into the office visuals:
 - Click the framed sign on the wall to see the "office rules" (the office-wide system prompt), among other settings.
 - Click the doors to switch rooms.
 - Click the clock (which shows the real time) to open cron jobs.
-- Opus agents have a book; Haiku agents have crayons.
+- The beverage tells you the backend. Coffee mug for Claude, teacup for Codex, rubber duck for OpenCode.
+- The item on the table tells you the model tier. Book for Opus, crayons for Haiku.
 - Click the moon through the window to toggle dark mode.
 - Click the neon sign to visit [isomux.com](https://isomux.com).
 

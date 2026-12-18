@@ -4,6 +4,8 @@ _Based on [Formal Verification in Isomux](https://nilmamano.com/blog/isomux-form
 
 ## Deterministic denials for no-no actions
 
+In January 2026, Codex decided to nuke a feature I hadn't committed yet (it was working on unrelated stuff, saw code changes it didn't make, and decided they weren't necessary, lol).
+
 Before Anthropic added the `auto` permission mode, I ran all my agents in `bypassPermissions` mode. Isomux injects `PreToolUse` hooks into every Claude SDK session that block dangerous commands before they execute.
 
 1. **Git safety**: blocks destructive git commands.
@@ -214,6 +216,8 @@ We added a few checks to keep them in step:
 - **A manifest.** Each model lists the code it mirrors, down to the function names. A test fails when one of them no longer resolves.
 - **A nightly drift check.** Every night, a job checks whether any function a model mirrors has changed, and if so, it files a task for an agent to update and re-check the model.
 - **New features.** When we merged Telegram support, we forgot to cover it with a model. An agent later extended the messaging model and found a bug.
+
+Can we port TLA+ to TypeScript so we no longer have a "language gap" when verifying behavior of web apps?
 
 [^escalation]: Doesn't Cedar already answer "who can access what"? The difference is that Cedar answers one request at a time. The TLA+ model checks chains of steps. For example, an API token messages an agent, the agent spawns another agent, and that one acts. Each step can be allowed on its own, and the chain can still end with more access than the member has. The model looks for such chains, up to 5 steps long.
 

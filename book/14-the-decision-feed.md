@@ -191,6 +191,8 @@ Main Agent rebases and squashes the branch, runs CI, and merges it. If CI fails 
 
 ### Sign-off
 
+Letting agents loop is a bit like taking the hands off the wheel while driving on a straight road. Nothing immediately goes wrong, but a tiny misalignment compounds and quickly causes it to go off track.
+
 When a worker hands off a task to Main Agent, it prepares a "Sign-off packet" with the task's user-facing changes. It's like code review, but it only shows a summary, before/after screenshots and videos with a red frame around the change, and before/after user-facing copy.
 
 I can add more comments at this stage, and they become a new task that goes through the loop. But before I look, a Sign-off Scout Agent predicts my verdict on each packet (quick stamp, look closer, or push back) and suggests comments I may want to write. I can use a suggestion with one click.

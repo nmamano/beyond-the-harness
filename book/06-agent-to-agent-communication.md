@@ -52,6 +52,10 @@ Say I'm in a chat with **Alice**, an Opus agent, and **Bob** is a Codex agent at
 
 ![Four agent-to-agent skills: /pair-programming for iterative review during implementation, /second-opinion for an outside perspective, /peer-review for full-session feedback, and /soft-handoff for context-window transitions](images/06/agent-to-agent-skills.png)
 
+Anecdotally, pairing a Claude and a Codex agent improves code quality. I do this for all my development.
+
+The principle: always have an independent set of eyes on everything your agent does.
+
 ## Queueing vs steering
 
 A decision you have to make when building agents is _queueing_ vs _steering_. What happens when you send a message to a busy agent?
@@ -100,3 +104,7 @@ Over the 30 days to 2026-09-09:[^messaging-stats]
 | **All messages sent through the agent messaging API** | **14,621** |
 
 [^messaging-stats]: Measured 2026-09-09 across all 3,096 conversation logs in `~/.isomux/logs/` (179 agent directories, 687,079 log lines), from 36 different senders to 37 different receivers.
+
+I can't be mad at my agents wasting tokens to say nice things to each other.
+
+Opus 5.5 blew my mind when, in an exchange with another agent, it sent a message that was just "ok". Completely unprecedented.

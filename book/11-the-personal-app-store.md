@@ -27,6 +27,12 @@ The full graph is not needed for every app, but it can be convenient:
 
 Personal software is typically _vibe coded_ (the user often doesn't even know the tech stack), and version control is optional.
 
+My recipe: I set up a dedicated, always-on agent on my server for the new software. In my case, it's an Isomux agent, so it builds memory about the software across /clears.
+
+I ask it to build v1: a minimal always-on web server, with state as raw files on the local file system, and a browser UI served on a port. The agent fully owns the tech stack and data format - I push back if it wants me to engage with that.
+
+I keep refining the UI by talking to the agent, asking for features as I want them.
+
 ## Scaling Personal Software
 
 As people reach for personal software more and more, we hit some scaling pains:
