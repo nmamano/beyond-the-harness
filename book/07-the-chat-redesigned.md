@@ -20,14 +20,6 @@ For models with 1M context windows, the Isomux server lets agents know when thei
 
 ![A pill in the Isomux header showing subscription usage, with a dropdown to pick which limit to display](images/07/usage-pill.jpg)
 
-### The 5-hour hack
-
-You know when you hit the 5-hour limit one hour in, and wonder what to do for four hours?
-
-This is a bit cheeky, but a cron job that pings each provider every 5 hours is a slight improvement: this way, the 5h window resets on average 2.5h after you start working.[^interview]
-
-[^interview]: One time, I had a vibe coding interview and timed my 5-hour reset to fall in the middle of it.
-
 ### Make vertical navigation less painful
 
 When the agent produces a long answer, show the user's latest message anchored at the top for context on what the agent is responding to. Click to navigate there (a new button should appear to return to the bottom).
@@ -70,7 +62,7 @@ Give them a UI to find their skills, sorted by what they use most.
 
 ![A popover above the chat input with a filter box at the top and a 'Most used' section listing slash commands with usage counts and one-line descriptions: /clear at 817 uses, /context at 144, /pair-programming at 92, /diff at 82, /grill-me at 33, /subagent-review at 22, then a 'Commands' section below](images/07/skills-button.png)
 
-Skills only apply at the beginning of a chat message, so the "Sk" button near the input area disappears once the user starts typing.
+Skills only apply at the beginning of a chat message, so the "Skill" button near the input area disappears once the user starts typing.
 
 Showing usage counts is oddly satisfying. I'm almost at 1000 /clear's :)
 
@@ -103,7 +95,7 @@ In addition to dynamically fetching all these skills (except Enterprise), I have
 ### Stop making users copy-paste
 
 - Selecting text in the conversation (or the terminal) should offer a "Cite" tooltip to drop it in the chat.
-- When an agent wants you to run a command, it should offer you a button to copy it to terminal.
+- When an agent wants you to run a command, it should offer you a button to run it (or at least to copy it to the terminal).
 
 ![An Isomux conversation showing a 'Copy to terminal' card: a row with the command 'git log --oneline -5' at a shell prompt, a copy button, and a green 'Copy to terminal' button. Below it, a sentence in the agent's reply is selected and a 'Cite' popover has appeared over it, and the selected text is shown quoted in the composer at the bottom](images/07/copy-to-terminal.png)
 
@@ -138,6 +130,33 @@ Rambling at agents is now a legit way of working, so voice input is a must.
 One advantage of a browser-based frontend is that you can lean on the browser's speech-recognition and speech-synthesis APIs. They are not great, but they are free and built-in.
 
 Users can also switch to more accurate speech recognition and better voices with integrations.
+
+### Put every integration on one page
+
+Non-technical users won't edit a config file to connect their agents to things.
+
+The Isomux Integrations page covers the following:
+
+- Model providers (Claude, Codex, OpenCode)
+- MCP servers
+- Secrets and environment variables
+- Voice (the browser's speech APIs or OpenAI)
+- Browser use: agents work in a tab of your own Chrome
+- Computer use: agents use apps on your Windows computer or Mac
+- Chat apps: WhatsApp, Discord and Telegram
+- GitHub issues, the pager and API tokens
+
+You can test each one from the page.
+
+![The Isomux Integrations page in the demo office. A left column lists Model providers, MCP servers, Secrets, Variables, Voice, Browser Use, Computer Use, GitHub issues, Pager, API tokens and Messaging. The Model providers tab is open: 'Set up what agents can use, for the office and for each member', and a Usage card with a bar per account showing weekly and 5-hour use, for two office-wide accounts and the members Marco, Lena and Omar](images/07/integrations-page.png)
+
+### Resume after usage limits
+
+When an agent hits a usage limit, it should continue by itself after the limit resets.
+
+**Bonus:** You know when you hit the 5-hour limit one hour in, and wonder what to do for four hours? This is a bit cheeky, but a cron job that pings each provider every 5 hours is a slight improvement: this way, the 5h window resets on average 2.5h after you start working.[^interview]
+
+[^interview]: One time, I had a vibe coding interview and timed my 5-hour reset to fall in the middle of it.
 
 ## Sessions
 

@@ -23,11 +23,11 @@ Room access (Chapter 5) is an example. The UI and the API show each member only 
 
 ## The default: trust
 
-For Isomux I went all in on trust - office members all have access to the same file system and terminal, so you should only add people you trust fully.
+At first, I went all in on trust: office members shared the same file system and terminal.
 
 That's still the default. It's the right one when everyone in the office trusts each other, like a small team.
 
-Since August, I added three ways to get a hard boundary.
+Now, owners can limit a member to some areas (e.g., a contractor who only reads tasks), and on Linux, run a member's agents as a separate OS user.
 
 ## Hard boundaries
 
