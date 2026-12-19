@@ -13,8 +13,8 @@ The Markdown source of the book and the latest PDF are at [github.com/nmamano/be
 - **Oct 5, 2026:** [Isomux for Enterprise 2: Turning your company AI native](https://nilmamano.com/blog/isomux-crews)
 - **Oct 28, 2026:** [Isomux Backstory](https://nilmamano.com/blog/isomux-backstory)
 - **Oct 29, 2026:** [Loop Engineering](https://nilmamano.com/blog/loop-engineering)
-- **Oct 30, 2026:** [The Decision Feed](https://nilmamano.com/blog/decision-feed)
-- **Dec 7, 2026:** [Implementing the Decision Feed in Isomux](https://nilmamano.com/blog/decision-feed-isomux)
+- **Oct 30, 2026:** [The Decision Inbox](https://nilmamano.com/blog/decision-feed)
+- **Dec 7, 2026:** [Implementing the Decision Inbox in Isomux](https://nilmamano.com/blog/decision-feed-isomux)
 - **Dec 17, 2026:** [Formal Verification in Isomux](https://nilmamano.com/blog/isomux-formal-verification)
 
 The book also has passages from these shorter posts in my [feed](https://nilmamano.com/posts):

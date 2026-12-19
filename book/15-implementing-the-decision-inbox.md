@@ -1,10 +1,10 @@
-# 15. Implementing the Decision Feed
+# 15. Implementing the Decision Inbox
 
-_Based on [Implementing the Decision Feed in Isomux](https://nilmamano.com/blog/decision-feed-isomux)._
+_Based on [Implementing the Decision Inbox in Isomux](https://nilmamano.com/blog/decision-feed-isomux)._
 
-This chapter is about my implementation of the Decision Feed: the Isomux Inbox.[^attempts] I polished it to the point where I make almost all my calls from it.
+This chapter is about my implementation of the Decision Inbox: the Isomux Inbox.[^attempts] I polished it to the point where I make almost all my calls from it.
 
-[^attempts]: My first two swings at implementing the Decision Feed ([1](https://github.com/nmamano/isomux-loop) and [2](https://github.com/nmamano/antifeed)) were standalone apps. But once it became clear that _everyone_ would benefit from this workflow, it made sense to make it an integral part of any meta-harness, Isomux included.
+[^attempts]: My first two swings at implementing the Decision Inbox ([1](https://github.com/nmamano/isomux-loop) and [2](https://github.com/nmamano/antifeed)) were standalone apps. But once it became clear that _everyone_ would benefit from this workflow, it made sense to make it an integral part of any meta-harness, Isomux included.
 
 ## Opening an Ask
 

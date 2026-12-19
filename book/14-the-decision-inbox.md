@@ -1,12 +1,12 @@
-# 14. The Decision Feed
+# 14. The Decision Inbox
 
-_Based on [The Decision Feed](https://nilmamano.com/blog/decision-feed) and [Loop Engineering](https://nilmamano.com/blog/loop-engineering)._
+_Based on [The Decision Inbox](https://nilmamano.com/blog/decision-feed) and [Loop Engineering](https://nilmamano.com/blog/loop-engineering)._
 
 If you have a multi-agent setup, think about what you are really doing when you talk to your agents: digging through walls of text to fish out the **decisions** and **actions** that need you.
 
 In this chapter, I propose a system that flips this dynamic and makes **Decisions** and **Actions** the first-class citizens, and agents the implementation detail.
 
-I call it the **Decision Feed**: a feed of 'Asks' (Decision and Action Packets) aggregated across all your agent workflows.
+I call it the **Decision Inbox**: an inbox of 'Asks' (Decision and Action Packets) aggregated across all your agent workflows.
 
 The pattern is emerging fast (e.g., [1](https://plannotator.ai/inbox/), [2](https://x.com/geclos/status/2128429035038339506), [3](https://x.com/SavannahFeder/status/2127248015446638967)). This chapter covers the theory (developed independently by me). My implementation, the Isomux Inbox, is in the next chapter. In the last 30 days, I answered 1,882 Asks from 42 agents, and 66% of my answers were exactly the agent's pick.[^numbers]
 
@@ -20,7 +20,7 @@ Here's an example from Isomux:
 
 ![Two Isomux screenshots, one above the other. Top, labeled 'I ask the agent in chat': my chat message 'can we add some usage stats to the browser use post'. An arrow points down to the bottom one, labeled 'The agent comes back with an Ask in my Inbox': an Ask from nilmamano.com Agent, marked Quick stamp and P2, with the stats (2,616 browser calls by 25 agents on 77 sites since Sep 13) and its proposal to add an intro line and a footnote. Under the text, the options Add both (starred), Intro line only and Skip are bracketed as 'Proposed by the agent, star marks its pick'. Dismiss, Postpone and Rewrite, the reply field, and the Reply, Reply and automate, and Discuss in chat buttons are bracketed as 'Built in, on every Ask'.](images/14/ask-example.png)
 
-All Asks land in one place: the **Decision Feed**. That's where you spend most of your time, since your main role - as an agent manager - is to unblock them.
+All Asks land in one place: the **Decision Inbox**. That's where you spend most of your time, since your main role - as an agent manager - is to unblock them.
 
 Every Ask comes with the agent's menu of suggested answers, including their **pick**: a prediction of your call.[^premove] Most of the time, you confirm it with one tap.
 
@@ -56,7 +56,7 @@ Gerard Clos puts it this way: "you are the bottleneck, because you can only make
 
 eDPM focuses on decisions because agents can already do most actions. What's left are "meat proxy" actions: sign-ins, 2FA, sudo, payments, captchas.[^want]
 
-[^want]: There are also actions you *want* to do (like writing blog posts :), in which case the Decision Feed can work as a reminder to do it.
+[^want]: There are also actions you *want* to do (like writing blog posts :), in which case the Decision Inbox can work as a reminder to do it.
 
 For those, the agent should bring the action into the Ask as much as possible.
 
@@ -69,9 +69,9 @@ For example:
 
 As mentioned, we interact with agents mostly to get to the decisions and actions that need us.
 
-So agents are the implementation detail: harnesses, meta-harnesses, orchestration, swarms, all of it. The Decision Feed sits one layer above. Agent swarms may go away tomorrow; the implementation will change, but the Decision Feed stays.
+So agents are the implementation detail: harnesses, meta-harnesses, orchestration, swarms, all of it. The Decision Inbox sits one layer above. Agent swarms may go away tomorrow; the implementation will change, but the Decision Inbox stays.
 
-Chatting with an agent is still the best way to _start_ things. But once things are running, you can steer them from the Decision Feed.
+Chatting with an agent is still the best way to _start_ things. But once things are running, you can steer them from the Decision Inbox.
 
 ## Design principles
 
@@ -91,34 +91,34 @@ The Ask format must be flexible to let the agent optimize for ease of choice. It
 
 [^iterate]: For visual tasks, one way to iterate on them without ever reaching for chat is to offer a few alternatives in the Ask. If one is what you want, you pick it. If not, you pick the closest one, and the Ask comes back with a few variations of that pick. You keep narrowing it down until you get what you want.
 
-[^slide-mode]: This idea originated in the slide-mode experiment (Chapter 7). The premise was that agent chats have an issue where agents yap too much and users tune out; slide mode forced the agent to design a single slide for each turn, using colors and structure to make it easier to parse the important bits. It didn't work because the added delay to each turn sucked; but the Decision Feed is asynchronous, so it's not an issue.
+[^slide-mode]: This idea originated in the slide-mode experiment (Chapter 7). The premise was that agent chats have an issue where agents yap too much and users tune out; slide mode forced the agent to design a single slide for each turn, using colors and structure to make it easier to parse the important bits. It didn't work because the added delay to each turn sucked; but the Decision Inbox is asynchronous, so it's not an issue.
 
 Take the example of merging a PR.
 
 - **Bad:** you go to GitHub, look at the PR, decide, and message the agent to merge it.
-- **Good:** the agent brings the PR to your Decision Feed; you stay there.
+- **Good:** the agent brings the PR to your Decision Inbox; you stay there.
 - **Better:** the agent also predicts your decision and nitpicks; you just press enter.
 - **Token-maxxing:** the agent preemptively builds the PR in a worktree and shows you an Ask with before/after screenshots and videos, as well as takeaways from the implementation; an independent agent predicts your call.
 
 Of course none of this is hard-coded; you constantly vibe-refine every aspect of the system.
 
-### 2. The single Decision Feed architecture
+### 2. The single Decision Inbox architecture
 
 People using agents to automate the software development lifecycle (SDLC) often have various human gates, like triage at the top and sign-off at the end, and a different workflow per project.
 
-I argue that there's no point in jumping between different places - it's all decisions at the end of the day. So, bring them all to the Decision Feed, and make the Asks flexible so they can serve any purpose. Then, your system can scale to any number of projects.[^per-project]
+I argue that there's no point in jumping between different places - it's all decisions at the end of the day. So, bring them all to the Decision Inbox, and make the Asks flexible so they can serve any purpose. Then, your system can scale to any number of projects.[^per-project]
 
-![Two projects, each a pipeline Filed, Triage, Work, Merge, Sign-off, Push, where Triage and Sign-off are human gates. Before: 4 human gates, with a You circle next to the Triage and Sign-off of each project. After: 1 Decision Feed: the Triage and Sign-off of both projects point to one Decision Feed (every decision, one queue), with a single You next to it.](images/14/single-decision-feed.svg)
+![Two projects, each a pipeline Filed, Triage, Work, Merge, Sign-off, Push, where Triage and Sign-off are human gates. Before: 4 human gates, with a You circle next to the Triage and Sign-off of each project. After: 1 Decision Inbox: the Triage and Sign-off of both projects point to one Decision Inbox (every decision, one queue), with a single You next to it.](images/14/single-decision-feed.svg)
 
 ### 3. The black hole effect
 
-Once all your projects share one feed, you realize: why am I making decisions anywhere else, if this has the best eDPM? So the Decision Feed progressively eats every decision in your life. Email replies, chat follow-ups, online shopping choices... all can be routed through it. It's like a decision black hole.
+Once all your projects share one inbox, you realize: why am I making decisions anywhere else, if this has the best eDPM? So the Decision Inbox progressively eats every decision in your life. Email replies, chat follow-ups, online shopping choices... all can be routed through it. It's like a decision black hole.
 
-![A gravity well drawn as a funnel-shaped grid, with the Decision Feed as a dark hole at the bottom. Sources slide down toward it: Project A and Project B are deepest, near the hole; Email and Bills are partway down; Online shopping and Group chats are at the rim.](images/14/black-hole.svg)
+![A gravity well drawn as a funnel-shaped grid, with the Decision Inbox as a dark hole at the bottom. Sources slide down toward it: Project A and Project B are deepest, near the hole; Email and Bills are partway down; Online shopping and Group chats are at the rim.](images/14/black-hole.svg)
 
 ### 4. Turning answers into rules
 
-When you keep giving the same answer to similar Asks, the Decision Feed should offer to turn it into a rule, right from the Ask: you say which Asks count as similar and how to decide them, and the agent adds the rule to its own instructions.
+When you keep giving the same answer to similar Asks, the Decision Inbox should offer to turn it into a rule, right from the Ask: you say which Asks count as similar and how to decide them, and the agent adds the rule to its own instructions.
 
 That's decisions moving from you to the agent, one rule at a time.
 
@@ -128,9 +128,9 @@ The work sessions of Chapter 13 were highly parallel, but each session needed me
 
 In October 2026, I switched to a loop: agents pick up tasks on their own and make progress until I'm needed. My job is to keep the loop fed and unblocked. This was a really fun first experiment in loop engineering.
 
-At first, the loop had its own app, with a triage queue and a sign-off queue. Now, both are Asks in the Decision Feed.
+At first, the loop had its own app, with a triage queue and a sign-off queue. Now, both are Asks in the Decision Inbox.
 
-A coding project can join as an agent crew (Chapter 13), effectively absorbing loop engineering into the Decision Feed:[^crews-live]
+A coding project can join as an agent crew (Chapter 13), effectively absorbing loop engineering into the Decision Inbox:[^crews-live]
 
 - **PM:** my point of contact, with the final say on process. If I bring an idea to the PM, it files it as a task. A small app (Chapter 11) watches the task board and wakes the Curator agent when there are new tasks.
 - **Comms:** collects tasks from every outside channel: GitHub issues and PRs, the Discord server, the landing-page chatbot, and the support inbox. A webhook wakes it for each new item. It adds the item to an open task on the same topic (without personal data), or files a new task. It never replies to anyone outside.
@@ -231,12 +231,12 @@ There are some quirks I'm still trying to work out:
 
 ## What's the end game?
 
-eDPM is still short-term thinking. The end game of the Decision Feed is the **Anti Feed**. A feed is designed to scroll endlessly. We want the opposite.
+eDPM is still short-term thinking. The Decision Inbox is like a feed: new items keep arriving, and you go through them from the top. The end game of the Decision Inbox is the **Anti Feed**. A feed is designed to scroll endlessly. We want the opposite.
 
 I predict a shift toward:
 
-- integrating more events (so all your decisions are routed to the Decision Feed)
+- integrating more events (so all your decisions are routed to the Decision Inbox)
 - predicting decisions better (RL on your past decisions)
 - automating more actions (browser use, computer use)
 
-Once everything is integrated into the Decision Feed, all decisions are predicted correctly, and all actions are automated, labor ends for good.
+Once everything is integrated into the Decision Inbox, all decisions are predicted correctly, and all actions are automated, labor ends for good.

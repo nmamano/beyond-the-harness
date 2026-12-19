@@ -42,8 +42,8 @@ This book is a remix of my blog posts about Isomux, written between April and De
 **Part V - The workflow**
 
 13. [Orchestration and Crews](book/13-orchestration-and-crews.md)
-14. [The Decision Feed](book/14-the-decision-feed.md)
-15. [Implementing the Decision Feed](book/15-implementing-the-decision-feed.md)
+14. [The Decision Inbox](book/14-the-decision-inbox.md)
+15. [Implementing the Decision Inbox](book/15-implementing-the-decision-inbox.md)
 
 **Part VI - Shipping it**
 
