@@ -8,6 +8,20 @@ Here's a list of ideas for the chat itself, ending with two experiments.
 
 ## What the chat shows
 
+### Hide the tool calls
+
+Non-technical people never look at the steps. They want to skim the conversation.
+
+So, Isomux collapses all the tool calls between two replies into one line:
+
+![A conversation with a Family Calendar agent in the Isomux demo office. Lena asks for a birthday dinner at the usual place, a small line reads '4 steps' with an expand triangle, and the agent's reply follows in plain language. Victor writes that he will pick up Grandma, a line reads '1 step', and the agent confirms](images/07/steps-collapsed.png)
+
+Messages with other agents go in the same line, with their faces:
+
+![A single collapsed line in an Isomux conversation: the faces of two agents, then '2 agent messages · 2 steps' and an expand triangle](images/07/agent-messages-steps.png)
+
+Technical users can expand the line.
+
 ### Context as battery metaphor
 
 Non-technical people can think of "remaining context" as being like their phone's battery - when it starts to run low, they need to start looking for a good stopping point and recharge.
@@ -25,14 +39,6 @@ For models with 1M context windows, the Isomux server lets agents know when thei
 When the agent produces a long answer, show the user's latest message anchored at the top for context on what the agent is responding to. Click to navigate there (a new button should appear to return to the bottom).
 
 ![The top of an Isomux conversation with Isomux Brainstormer. Below the header, a sticky bar pinned above the scrolling transcript reads 'you: Ok, now do a writeup of the cleanedup version of the idea', with a red arrow pointing at it. The transcript underneath scrolls past it, showing the agent's reply and its next tool calls](images/07/sticky-latest-message.png)
-
-**Bonus:** tool calls should be easy to scroll past; users don't care about the details. In Isomux, tool calls appear as a single (expandable) line, except errors.
-
-![A stack of Bash tool calls in an Isomux conversation, each collapsed to a single line showing the command and its duration. The two that failed are expanded in red with their exit code and error message underneath](images/07/tool-call-lines.png)
-
-And then, once the conversation moves on, a block of N tool calls in a row gets collapsed into a single expandable "N tool calls" block.
-
-![An Isomux transcript where consecutive tool calls between the agent's messages have collapsed into single green rows reading '3 tool calls' and '4 tool calls', each with an expand triangle](images/07/collapsed-tool-call-runs.png)
 
 ### Make the harness surface observable
 

@@ -161,6 +161,10 @@ figure img {
   border: 0.5pt solid #ddd;
   border-radius: 4pt;
 }
+/* A one-line screenshot: half width, as in the post. */
+figure img[src$="agent-messages-steps.png"] {
+  max-width: 50%;
+}
 
 /* Callouts are blockquotes in the Markdown. */
 blockquote {

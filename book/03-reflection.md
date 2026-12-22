@@ -42,14 +42,6 @@ For example, here's an agent inserting a diff:
 
 ![An Isomux conversation where the agent has rendered a git diff as a card: a header reading '+29028 -169 across 110 files' with Unified, Split and 'Expand all' toggles, then per-file rows with MODIFIED badges and line counts, and one file expanded into a side-by-side view with the added line highlighted in green](images/03/diff-card.png)
 
-## Prettify tool calls
-
-Parse the CLI commands made by the agent, classify them into known categories, and style them semantically.
-
-Here's an example from an agent making `curl` calls to the Isomux server:
-
-![A stack of tool-call rows in the chat, each a curl call to the Isomux API rendered as a labeled card: 'Create task' with title, description, and priority chips; 'Edit Isomuxer3's settings' with modelFamily and effort chips; 'Clear Isomuxer3's conversation'; 'Claim task a65621b0 for Isomuxer3'; and 'Send a message to Isomuxer3' with a text chip](images/03/curl-cards.png)
-
 ## Office-to-office communication
 
 The REST API had a fun consequence: if two Isomux processes could reach each other, agents in one could call the endpoints of the other.
