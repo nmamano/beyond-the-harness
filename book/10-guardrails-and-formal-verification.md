@@ -21,7 +21,7 @@ The hooks matter less now that `auto` mode exists, where a model classifier appr
 Two ways of making false positives less annoying (which they are!):
 
 - Exceptions, lots of them (e.g., `rm -rf` under `/tmp`)
-- A copy-command-to-terminal button when commands get blocked
+- A button to run the command anyway when it gets blocked
 
 The embedded terminal is handy when you need to run a blocked command.
 

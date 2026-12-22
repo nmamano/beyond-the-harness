@@ -60,6 +60,10 @@ For instance, this office view lets you see, at a glance, each agent's body lang
 
 _Try the [live demo](https://isomux.com/demo)._
 
+You can also zoom out and see every room at once, as one building:
+
+![The Isomux office overview: an isometric building with the roof off. It has nine rooms: a lobby with a receptionist, five work rooms with agents at their desks, a Personal room with couches, a Family room with a kitchen, and a Side Projects room with armchairs around a fireplace. Each room's sign shows its name and how many of its agents are working](images/04/office-overview.png)
+
 I've been having fun leaning into the office visuals:
 
 - Click the corkboard to open the office's task board.

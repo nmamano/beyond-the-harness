@@ -165,6 +165,9 @@ figure img {
 figure img[src$="agent-messages-steps.png"] {
   max-width: 50%;
 }
+figure img[src$="battery-and-usage.png"] {
+  max-width: 60%;
+}
 
 /* Callouts are blockquotes in the Markdown. */
 blockquote {

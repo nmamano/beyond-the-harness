@@ -77,7 +77,7 @@ The key to making this work is in the details of the message queue:
 - let both humans and agents queue or steer. (Agent-to-agent communication works best when one steers and the other queues.)
 - let both humans and agents update, remove, and/or flush queued messages
 
-To help keep track of multi-agent systems, in Isomux, agent-to-agent messages show the agent's face, and clicking the name opens that agent.
+To help keep track of multi-agent systems, in Isomux, agent-to-agent messages show the agent's face when you expand them, and clicking the name opens that agent.
 
 ![An Isomux chat with an agent named Frontend Dev. A member asks for a dark mode toggle with Reviewer's sign-off before merge. Between the agent's replies, two one-row 'Send a message to' cards show the receiving agent's face and linked name, Reviewer and then Backend Dev, followed by the start of the message. Each answer arrives as a compact row with a dashed left edge: the sender's face, linked name and room ('Reviewer · Web App', 'Backend Dev · API'), and the text clamped to two lines, the longer one with an expand chevron](images/06/agent-messages.png)
 

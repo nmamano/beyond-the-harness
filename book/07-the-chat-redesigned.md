@@ -24,15 +24,17 @@ Technical users can expand the line.
 
 ### Context as battery metaphor
 
-Non-technical people can think of "remaining context" as being like their phone's battery - when it starts to run low, they need to start looking for a good stopping point and recharge.
+Non-technical people can think of "remaining context" as being like their phone's battery.
 
-![The Isomux conversation header showing the model name 'Opus 4.8' next to a nearly empty battery icon and '24%', with a red arrow pointing at the meter](images/07/context-meter.png)
+![Part of an Isomux conversation header: two small bars labeled '5h' at 41% and 'WK' at 27%, then a battery icon at 82%, then three buttons](images/07/battery-and-usage.png)
 
-For models with 1M context windows, the Isomux server lets agents know when their remaining context drops below 50% and 25% so they can start steering the user toward a good stopping point.
+The difference is that this battery recharges itself: when it runs low, the agent writes a brief and continues in a fresh session (more on this under "Session hygiene" below).
 
-**Bonus:** Also include a usage pill which defaults to whichever limit is most constrained (5h vs weekly). This is especially convenient when using agents from multiple providers.
+**Bonus:** Also show how much of the plan is used. The two bars next to the battery are the 5-hour and weekly limits. This is especially convenient when using agents from multiple providers.
 
-![A pill in the Isomux header showing subscription usage, with a dropdown to pick which limit to display](images/07/usage-pill.jpg)
+A page with the usage of every account helps too, both the office-wide ones and each member's:
+
+![The Usage card of the Isomux Integrations page. Under Office-wide, a Claude account at 41% and a Codex account at 70% of their weekly limit; under Members, Marco at 12%, Lena at 88% in red, and Omar with no plan limit. A white mark on each bar shows how much of the week has passed, and small bars show the 5-hour use](images/07/usage-accounts.png)
 
 ### Make vertical navigation less painful
 
@@ -133,28 +135,12 @@ A built-in editor is especially convenient with a remote server. The editor side
 
 Rambling at agents is now a legit way of working, so voice input is a must.
 
-One advantage of a browser-based frontend is that you can lean on the browser's speech-recognition and speech-synthesis APIs. They are not great, but they are free and built-in.
+Isomux lets each user pick a provider for the mic and one for read-aloud: the browser's built-in speech APIs (free, but not great) or OpenAI (better, but you need an API key).
 
-Users can also switch to more accurate speech recognition and better voices with integrations.
+Two ideas we haven't built yet:
 
-### Put every integration on one page
-
-Non-technical users won't edit a config file to connect their agents to things.
-
-The Isomux Integrations page covers the following:
-
-- Model providers (Claude, Codex, OpenCode)
-- MCP servers
-- Secrets and environment variables
-- Voice (the browser's speech APIs or OpenAI)
-- Browser use: agents work in a tab of your own Chrome
-- Computer use: agents use apps on your Windows computer or Mac
-- Chat apps: WhatsApp, Discord and Telegram
-- GitHub issues, the pager and API tokens
-
-You can test each one from the page.
-
-![The Isomux Integrations page in the demo office. A left column lists Model providers, MCP servers, Secrets, Variables, Voice, Browser Use, Computer Use, GitHub issues, Pager, API tokens and Messaging. The Model providers tab is open: 'Set up what agents can use, for the office and for each member', and a Usage card with a bar per account showing weekly and 5-hour use, for two office-wide accounts and the members Marco, Lena and Omar](images/07/integrations-page.png)
+- **Voice notes without opening the app.** You press a button on your phone or watch, tell an agent what the fridge is missing, and move on.
+- **Full duplex audio.** You talk with an agent like on a call. You can interrupt it, and it can ask you questions back. Long jobs run in the background, and you get a notification when they are done.
 
 ### Resume after usage limits
 
@@ -168,33 +154,31 @@ When an agent hits a usage limit, it should continue by itself after the limit r
 
 ### Session hygiene
 
-After a session, there are often loose ends:
+There are two ways to go about sessions.
+
+#### Option 1: never end them
+
+This is what I do now. When an agent's context fills up, it writes a brief and continues in a fresh session that starts from it. The agent goes on forever, and the user never has to think about sessions.
+
+In Isomux, this is on by default. Humans can also trigger a handoff with `/handoff`, and agents can trigger it themselves.
+
+Why a handoff and not a compact? After a compact, the agent sees a summary while the user still sees the whole conversation. A handoff to a fresh session is more honest: the user and the agent see the same context.
+
+#### Option 2: wrap them up
+
+If you prefer sessions with a clear end, there are often loose ends:
 
 - Follow-up tasks
 - Lessons learned that must be remembered
 - Committing, pushing, and/or deploying changes
 - Cleanup of files or processes created during the session
 - Notes the user must see and might have missed
-- Creating a handoff prompt for the next session
 
-Use a `/wrap-session` skill to tie loose ends. In particular:
+Use a `/wrap-session` skill to tie them.
 
-- Tasks need a place to go, like a built-in task board where they are easy to pick up in the future
-- Durable lessons go to memory
+Either way, things need a place to go outside the session. Durable lessons go to memory, and tasks go to a task board shared by humans and agents (Chapter 13):
 
-This is what Isomux's human-agent shared task board (Chapter 13) looks like. Every work session starts and ends here:
-
-![The Isomux task board, headed 'Tasks, 33 shown', with a quick-add input scoped to the room 'Nil's Projects' and filters for room, status, assignee, and search. Below, a table of tasks with status dot, priority, title, assignee, author and age. Most rows read 'WallGamer · for Nil', showing agent-filed tasks alongside ones Nil filed himself](images/07/task-board.png)
-
-#### Compact vs Handoff
-
-After a compact, the agent sees a summary while the user still sees the whole conversation. A handoff to a fresh session is more honest: the user and the agent see the same context.
-
-In Isomux, a handoff can happen in three ways:
-
-- Humans can trigger it with `/handoff`.
-- Agents can trigger it themselves.
-- Isomux can trigger it if auto-handoff is enabled (it is by default): when an agent's context fills up, the agent writes a brief and continues in a fresh session that starts from it.
+![The Isomux Tasks page in the demo office, with a quick-add field, filters for room, status, priority and assignee, and a search field. Four tasks are listed with their priority, title, assignee, author and age: two were filed by the Support agent, one by the Security Auditor agent, and one by a person, Maya](images/07/tasks-page.png)
 
 ### Conversation branching
 
@@ -210,11 +194,11 @@ When looking at the list of past conversations to resume, forked sessions get a 
 
 ### Experiment: slide mode
 
-Agents yap too much; users tune out. _Slide mode_ forces the agent to design a single slide for each turn. E.g.:
+Agents yap too much; users tune out. _Slide mode_ forced the agent to design a single slide for each turn. E.g.:
 
 ![An Isomux conversation in slide mode. The agent's turn is rendered as a full slide titled 'Three missing pieces explain two of the three warnings', with a 'Confirmed flags' column of three findings on the left, a comparison table of wallgame.io against isomux.com on the right, and a green 'Recommended action' panel listing three numbered steps. A '2 / 2' pager sits underneath, and the composer placeholder reads 'Message, appears as the next slide'](images/07/slide-mode.png)
 
-I don't use slide mode much because generation is too slow. Attempts to speed it up degraded slide quality too much.
+I ended up removing slide mode because generation was too slow. Attempts to speed it up degraded slide quality too much.
 
 ### Experiment: continuation variants
 
