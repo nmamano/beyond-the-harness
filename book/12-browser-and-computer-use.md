@@ -49,7 +49,7 @@ We landed on the user's own Chrome, controlled through an extension. There are t
 
 However, it has downsides too:
 
-- Requires setting up the extension. It's an additional thing for the users to update independently. I see this as the biggest downside.
+- Requires setting up the extension. I see this as the biggest downside. (At least it's in the Chrome Web Store now, so it updates by itself.)
 - The user's computer must be on.
 - Phone-only users can't use it.
 - Multiple Isomux members can't co-steer or even view the same browser, breaking symmetry with every other feature which is fully multiplayer.
@@ -64,14 +64,14 @@ If a meta-harness has a proper desktop client, then it can run an actual browser
 - **Why an extension at all?** Chrome can be remote-controlled through a debugging port, but since Chrome 136, [that only works with a separate profile](https://developer.chrome.com/blog/remote-debugging-port), not the everyday one with your logins. An extension works inside your normal profile.
 - **The extension opens an authenticated WebSocket to the server.** Since the extension initiates the connection, we don't need to open a port on the user's machine.
 - **Pairing.** The Isomux web app shows a short-lived, one-time code in the Browser Use Settings. The extension trades it for a credential.
-- **The user offers tabs.** There's an "Agent control" toggle per tab, and an "ON" badge on the extension icon shows when a tab is connected. The agents can't see other tabs.[^bg]
-- **The user selects which agents have access, and for how long.** Isomux is multiplayer, but each agent has a main "owner". By default, when a user connects their browser, all their agents can use it, but you can narrow it down to specific agents. Agents owned by other office members never get access. You can also have a tab released from agent control automatically after 15 minutes, 1 hour or 4 hours. The default is "Never".
-- **Only allow-listed commands get through.** The server and the extension both check every command. Commands that read the browser's cookie jar, change the browser profile, or open new tabs are refused.
+- **The user offers tabs.** There's a "Use this tab" toggle per tab, and an "ON" badge on the extension icon shows when a tab is connected. The agents can't see your other tabs. You can also let agents open their own tabs, in a separate window.[^bg]
+- **The user selects which agents have access.** Isomux is multiplayer, but each agent has a main "owner". By default, when a user connects their browser, only their own agents can use it, but you can also let in the agents of other members.
+- **Only allow-listed commands get through.** The server and the extension both check every command. Commands that read the browser's cookie jar or change the browser profile are refused.
 - **Actions are not retried automatically.** If a click times out or the connection drops, nobody knows if it went through, and a retry could submit a form twice. Instead, the agent is told the outcome is unknown, so it can check the page before it tries again.
 
-[^transport]: This keeps Playwright's selectors and auto-waiting, and the agent-facing API stays the same. Playwright's own [extension relay](https://github.com/microsoft/playwright/blob/main/packages/playwright-core/src/tools/mcp/cdpRelay.ts) is good prior art.
+[^transport]: This keeps Playwright's selectors and auto-waiting, and the agent-facing API stays the same. Playwright's own [extension relay](https://github.com/microsoft/playwright/blob/acd6629c139363c98c7ccdfae341e013be2e86ad/packages/playwright-core/src/tools/mcp/cdpRelay.ts) is good prior art.
 
-[^bg]: Our first version let agents open their own background tabs, but it felt "wrong" not being able to visually track the tabs the agents touched.
+[^bg]: Our first version let agents open their own background tabs, but it felt "wrong" not being able to visually track the tabs the agents touched. That's why they now get their own window.
 
 ### Lessons
 

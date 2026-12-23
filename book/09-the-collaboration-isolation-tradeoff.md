@@ -40,7 +40,7 @@ Now, owners can limit a member to some areas (e.g., a contractor who only reads 
 Most of what keeps a shared office in order is soft:
 
 - **Room access**, as we saw.
-- **Agent identity.** Each agent has its own API token and acts with its manager's sign-ins and secrets. For example, when a member connects their browser (Chapter 12), only their own agents can use it. But a shell can read the token of another agent.
+- **Agent identity.** Each agent has its own API token and acts with its manager's sign-ins and secrets. For example, when a member connects their browser (Chapter 12), only their own agents can use it by default. But a shell can read the token of another agent.
 - **Instructions.** A lot of the behavior comes from the system prompt. For example, say a member asks another member's agent for something that needs its manager's sign-in. The agent first confirms that the member understands it will run as its manager. That's a line in the agent's instructions; the server doesn't check it.
 - **Safety hooks** (Chapter 10). They stop known mistakes, like `git reset --hard`, but a script gets past them.
 
