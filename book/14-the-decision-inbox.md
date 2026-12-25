@@ -8,7 +8,7 @@ In this chapter, I propose a system that flips this dynamic and makes **Decision
 
 I call it the **Decision Inbox**: an inbox of 'Asks' (Decision and Action Packets) aggregated across all your agent workflows.
 
-The pattern is emerging fast (e.g., [1](https://plannotator.ai/inbox/), [2](https://x.com/geclos/status/2128429035038339506), [3](https://x.com/SavannahFeder/status/2127248015446638967)). This chapter covers the theory (developed independently by me). My implementation, the Isomux Inbox, is in the next chapter. In the last 30 days, I answered 1,882 Asks from 42 agents, and 66% of my answers were exactly the agent's pick.[^numbers]
+The pattern is emerging fast (e.g., [1](https://plannotator.ai/inbox/), [2](https://x.com/geclos/status/2128429035038339506), [3](https://x.com/SavannahFeder/status/2127248015446638967)). This chapter covers the theory (developed independently by me). My implementation, the Isomux Inbox, is in the next chapter. In 30 days, I answered 1,882 Asks from 42 agents, and 66% of my answers were exactly the agent's pick.[^numbers]
 
 [^numbers]: From Nov 5 to Dec 5: 63 Asks a day on average (30% answered from my phone), and 168 on the busiest day. Half got my answer within 24 minutes. 1,726 came with the agent's pick, and 1,240 got exactly that pick. 581 carried screenshots or files. Isomux logs every Ask, which is where these numbers come from.
 
@@ -138,17 +138,17 @@ A coding project can join as an agent crew (Chapter 13), effectively absorbing l
 - **Consult:** the Premove. It predicts my call from my past answers. The Curator asks it for the prediction before creating the Ask.
 - **Worker and reviewer pairs:** they implement the triaged tasks, in a worktree. Can be multiple pairs at once.
 - **Sign-off Scout:** opens one Approve or Revert Ask per merged task.
-- **Main:** the only agent that writes to main. It brings pushes as Asks.
+- **Main:** the only agent that writes to main. Once I approve a task at sign-off, it pushes it.
 
 For example, here's the crew for Isomux itself. I have an equivalent one for wallgame.io.
 
 ![The Isomux room in the office, at night. The crew sits at adjacent desks: Isomux Comms, Consult, Curator, Sign-off Scout, Main and PM, each with a name tag and a short status line; Nil's Direct Helper sits at another desk. A red box labeled Inbox marks the letter tray on the wall, and a red box on a floor hatch is labeled 'Workers and Reviewers are in the basement'.](images/14/isomux-crew-office.png)
 
-The crew agents auto-handoff their context at around 350k tokens used, so their context is made of past calls. After a handoff, they can pull past decisions from their own conversation history.[^ask-log]
+The crew agents auto-handoff their context at 150k to 350k tokens used, so their context is made of past calls. After a handoff, they can pull past decisions from their own conversation history.[^ask-log]
 
 [^ask-log]: Isomux logs every Ask, so past calls can be analyzed for accuracy. That's where the numbers in the intro come from.
 
-[^crews-live]: As of Oct 31, Isomux and Wall Game run this way.
+[^crews-live]: Since Oct 31, Isomux and Wall Game run this way.
 
 ### Triage
 
