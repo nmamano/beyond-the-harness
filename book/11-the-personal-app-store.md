@@ -118,7 +118,7 @@ My biggest app runs the development loop (Chapter 14) of Isomux itself.
 
 ![The loop app open at its short address, with the chat widget open on the right. The app shows its task-state diagram on the left and a design packet card in the Triage queue in the middle. The widget panel, titled 'Chat with Isomux Curator' with an 'Open app directly' link, notes that the chat is shared with members of the agent's room, shows the curator's last reply summarizing triage decisions, and has a hint to paste a screenshot, a message box, and Attach image and Send buttons. A 'Chat' button with the curator's avatar sits in the bottom-right corner](images/11/widget.png)
 
-The Isomux backlog had hundreds of tasks, so I made an app to help me clear them. It moves them through a pipeline of agents, and only stops for me at triage and sign-off.
+The Isomux backlog had hundreds of tasks, so I made an app to help me clear them. It moves them through a pipeline of agents, and only stops for me at triage and sign-off. (The screenshot is from the first version. Since then, triage and sign-off moved from the loop app to the Decision Inbox, as Chapter 14 explains.)
 
 It plugs into the office in many ways:
 

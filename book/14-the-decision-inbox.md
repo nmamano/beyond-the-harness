@@ -128,7 +128,7 @@ The work sessions of Chapter 13 were highly parallel, but each session needed me
 
 In October 2026, I switched to a loop: agents pick up tasks on their own and make progress until I'm needed. My job is to keep the loop fed and unblocked. This was a really fun first experiment in loop engineering.
 
-At first, the loop had its own app, with a triage queue and a sign-off queue. Now, both are Asks in the Decision Inbox.
+At first, the loop had its own app, with a triage queue and a sign-off queue. Now, both are Asks in the Decision Inbox. As of Dec 27, the loop still runs, now with 7 worker/reviewer pairs at a time.
 
 A coding project can join as an agent crew (Chapter 13), effectively absorbing loop engineering into the Decision Inbox:[^crews-live]
 
