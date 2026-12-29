@@ -61,7 +61,7 @@ Then, it's a 3 step dance:
 2. Normies play with them
 3. Engineers step in whenever normies hit a technical roadblock[^tested]
 
-[^tested]: I haven't tested this in an enterprise setting yet, but it's how I [unblocked a friend](https://nilmamano.com/posts/today-a-friend-pinged-me-one-of-6267505) and [helped my dad use agents](https://nilmamano.com/posts/multiplayer-agents-are-the-gateway-for-onboarding-9399018).
+[^tested]: This is how I [unblocked a friend](https://nilmamano.com/posts/today-a-friend-pinged-me-one-of-6267505) and [helped my dad use agents](https://nilmamano.com/posts/multiplayer-agents-are-the-gateway-for-onboarding-9399018).
 
 ![Engineers and normies sit outside a box labelled Isomux, which runs in your infra with the harnesses you choose. Inside are two panels: Agents with shared conversations, such as Report Maker on Claude Code and Data Visualizer on Codex, and Apps reached by clean links on the office's own domain, such as churn-dashboard at exampleoffice.com/churn. Numbered arrows, ordered 1 to 3 from top to bottom, follow the 3-step dance: 1, engineers set up the agents; 2, normies chat with the agents; 3, engineers step in when normies get stuck. The agents register the apps they build, and normies open the app link with the same login.](images/08/overview-normies.svg)
 
