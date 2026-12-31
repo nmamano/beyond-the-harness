@@ -48,7 +48,7 @@ We can also build soft boundaries out of agents. What if we don't want every age
 
 We could set it up so the workers are not allowed to do such queries without approval from the lead. If we are paranoid, we can add a "DB Integrity Guard" agent prompted to protect the DB at all costs, and only let that agent approve operations.
 
-Agents that share an OS user aren't isolated from each other, so this is a soft boundary too.
+Isomux can isolate members from each other at the OS level, but not one member's agents, so treat this as a guardrail, not a security boundary.
 
 ## Messages cross every boundary
 
