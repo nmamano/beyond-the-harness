@@ -271,7 +271,7 @@ def main():
     ap.add_argument("--title", default="Beyond the Harness")
     ap.add_argument("--subtitle", default="How to design a system where people work with many agents")
     ap.add_argument("--author", default="Nil Mamano")
-    ap.add_argument("--edition", default="December 2026")
+    ap.add_argument("--edition", default="January 2027")
     args = ap.parse_args()
 
     files = sorted(p for p in BOOK.glob("[0-9]*.md"))

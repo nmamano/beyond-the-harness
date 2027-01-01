@@ -16,6 +16,7 @@ The Markdown source of the book and the latest PDF are at [github.com/nmamano/be
 - **Oct 30, 2026:** [The Decision Inbox](https://nilmamano.com/blog/decision-feed)
 - **Dec 7, 2026:** [Implementing the Decision Inbox in Isomux](https://nilmamano.com/blog/decision-feed-isomux)
 - **Dec 17, 2026:** [Formal Verification in Isomux](https://nilmamano.com/blog/isomux-formal-verification)
+- **Jan 1, 2027:** [TypeScript-Native Formal Verification](https://nilmamano.com/blog/typescript-native-formal-verification)
 
 The book also has passages from these shorter posts in my [feed](https://nilmamano.com/posts):
 
@@ -37,4 +38,3 @@ The book also has passages from these shorter posts in my [feed](https://nilmama
 - **Oct 13, 2026:** [Migrate to a self-hosted VPS](https://nilmamano.com/posts/migrate-to-a-self-hosted-vps-3207942) (Chapter 16)
 - **Oct 15, 2026:** [The back room](https://nilmamano.com/posts/isomux-back-room-3242357) (Chapter 5)
 - **Oct 26, 2026:** [An agent that keeps it running](https://nilmamano.com/posts/agent-that-keeps-it-running-6075904) (Chapter 13)
-- **Dec 9, 2026:** [TLA+ to TypeScript](https://nilmamano.com/posts/tla-to-typescript-8987602) (Chapter 10)

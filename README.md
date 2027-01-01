@@ -7,11 +7,11 @@ How to design a system where people work with many agents. By [Nil Mamano](https
 A **harness** wraps a model into an agent (Claude Code, Codex). A **meta-harness** sits one layer above: it manages the runtime of multiple agents, often across providers. This book goes through what it takes to build one, with [Isomux](https://isomux.com) as the reference implementation.
 
 - **Read it here:** the chapters are the Markdown files in [`book/`](book/), listed below.
-- **PDF:** [beyond-the-harness.pdf](https://github.com/nmamano/beyond-the-harness/releases/latest/download/beyond-the-harness.pdf) (140 pages).
+- **PDF:** [beyond-the-harness.pdf](https://github.com/nmamano/beyond-the-harness/releases/latest/download/beyond-the-harness.pdf) (144 pages).
 
 ## About this book
 
-This book is a remix of my blog posts about Isomux, written between April and December 2026. I wrote the posts myself. Agents remixed them into book form: they moved, cut, and merged the text so that the book reads in order and says each thing once. So, if some text looks AI-written, it probably comes from the remix. The ideas, the source material, and most of the writing are mine. More in [About This Book](book/00-about-this-book.md).
+This book is a remix of my blog posts about Isomux, written between April 2026 and January 2027. I wrote the posts myself. Agents remixed them into book form: they moved, cut, and merged the text so that the book reads in order and says each thing once. So, if some text looks AI-written, it probably comes from the remix. The ideas, the source material, and most of the writing are mine. More in [About This Book](book/00-about-this-book.md).
 
 ## Contents
 

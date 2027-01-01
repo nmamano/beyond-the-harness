@@ -1,6 +1,6 @@
 # 10. Guardrails and Formal Verification
 
-_Based on [Formal Verification in Isomux](https://nilmamano.com/blog/isomux-formal-verification), [Isomux: Designing a Meta-Harness](https://nilmamano.com/blog/isomux), and [Making Agents User-Friendly](https://nilmamano.com/blog/agent-ui)._
+_Based on [Formal Verification in Isomux](https://nilmamano.com/blog/isomux-formal-verification), [TypeScript-Native Formal Verification](https://nilmamano.com/blog/typescript-native-formal-verification), [Isomux: Designing a Meta-Harness](https://nilmamano.com/blog/isomux), and [Making Agents User-Friendly](https://nilmamano.com/blog/agent-ui)._
 
 ## Deterministic denials for no-no actions
 
@@ -217,8 +217,6 @@ We added a few checks to keep them in step:
 - **A nightly drift check.** Every night, a job checks whether any function a model mirrors has changed, and if so, it files a task for an agent to update and re-check the model.
 - **New features.** When we merged Telegram support, we forgot to cover it with a model. An agent later extended the messaging model and found a bug.
 
-Can we port TLA+ to TypeScript so we no longer have a "language gap" when verifying behavior of web apps?
-
 [^escalation]: Doesn't Cedar already answer "who can access what"? The difference is that Cedar answers one request at a time. The TLA+ model checks chains of steps. For example, an API token messages an agent, the agent spawns another agent, and that one acts. Each step can be allowed on its own, and the chain can still end with more access than the member has. The model looks for such chains, up to 5 steps long.
 
 ## Cedar and live access checks
@@ -252,10 +250,145 @@ Some risks are outside what the models can check:
 
 Other risks, like dependencies and the server itself, need the usual tools: pen tests, dependency scanning, etc. The [security audit](https://github.com/nmamano/isomux/blob/main/docs/security-audit.md) covers them. Section 9 there lists what each formal model proves.
 
-## Conclusions
+## TypeScript-native formal verification
 
 The gap between TLA+ models and the code they mirror is annoying. It erodes confidence in the verification. Cedar handles this well for access rules: the proved rules are the rules that run.
 
 I think that's the point of Bend 2: a language with built-in verification capabilities. I will consider trying languages like that for my next project, but it's not feasible for Isomux.
 
 While we are in TypeScript land, it would be interesting if someone built a TS library for specifying state machines in TS and a checker for them. Then, the server's core logic could be written as those state machines, and the checker would try every order of events on the code that actually runs, with no mirror to keep in step.
+
+The day after I published that, Aiden Bai [launched](https://x.com/aidenybai/status/2133966772025901418) [TLA-ts](https://github.com/aidenybai/tla-ts), which can do exactly that.
+
+Since then, my agents have translated the TLA+ models to TypeScript so that they run the actual code. This effort exposed 25 bugs the TLA+ models had missed, though 20 were found while writing the models, before even checking them.
+
+We also created our own simplified checker, optimized for our needs. So, if you want to verify a TypeScript project, you have three options:
+
+1. **TLA+:** write separate models that mirror your code.
+2. **TLA-ts:** write TypeScript models that run your code.
+3. **Your own checker:** run the same models as (2), but on a custom checker.
+
+### What does it mean to check real code?
+
+If a TypeScript checker runs the real server code, what exactly _is_ the model? It's a file next to the code, with:
+
+- **The stand-ins:** fake versions of everything outside the code, like the disk, the network, and the clock. You have to write them as part of the model. They can also fail on purpose (e.g., a disk write).
+- **The steps:** one function for each thing that can happen, like "a request arrives" or "the token expires". It makes it happen by calling the server's real code or by changing a stand-in (e.g., moving the fake clock).
+- **The properties** that must always hold.
+
+The checker then tries the steps in every possible order, within limits you set, and checks the properties.
+
+#### Example: API tokens
+
+Here's the API tokens example from earlier in this chapter. The server used to check the token when a request arrived, but act only after reading the request's body. So the token could expire in between, and the request still went through. This was found by the TLA+ model.
+
+Here's the server code simplified from [executor.ts](https://github.com/nmamano/isomux/blob/main/server/routes/executor.ts) (it knows nothing about the model):
+
+```ts
+export async function executeRoute(request, act) {
+  if (!isLive(request.token)) return refuse();
+  const body = await request.text(); // pauses until the body arrives
+  if (!isLive(request.token)) return refuse(); // the fix
+  act(body);
+}
+```
+
+Here's the model, simplified from [apitokens.ts](https://github.com/nmamano/isomux/blob/main/formal/server-code/models/apitokens.ts). It imports the server code and calls it:
+
+```ts
+import { executeRoute } from "server/routes/executor.ts";
+
+// Stand-ins
+const clock = { now: 0 }; // the server's Date.now() reads this
+const token = { expiresAt: 100 };
+const request = fakeRequest(token); // its body waits for finishBody()
+let deadTokenActed = false;
+const act = () => { // passed in instead of the server's own
+  if (clock.now >= token.expiresAt) deadTokenActed = true;
+};
+
+// Steps
+export const requestArrives = () => executeRoute(request, act);
+export const bodyArrives = () => request.finishBody();
+export const tokenExpires = () => (clock.now = token.expiresAt);
+
+// Property: an expired token makes no call
+export const noDeadCall = () => !deadTokenActed;
+```
+
+In TLA+, you write the state machine yourself: the variables, and what each step does to them. Here, it comes from running the code:
+
+- **The state** is everything in the program's memory: the server's variables, the stand-ins, and how far each unfinished function has got (e.g., `executeRoute` is waiting for the body).
+- **The transitions** are the steps. Calling one runs real code until it ends or reaches an `await` that only another step can finish, and that changes the memory.
+
+So, whenever the real code waits for something outside it, like the request's body, anything else can happen in the meantime.
+
+This is how the checker finds the bug if we take the fix out:
+
+1. It calls `requestArrives`. The server checks the token and pauses at the `await`, because the stand-in body hasn't arrived.
+2. Now, there are two possible next steps: `bodyArrives` and `tokenExpires`.
+3. It tries each one, then every step that can follow it, and so on. After each step, it checks the property.
+
+It breaks with the same trace that TLC found: the request arrives, the token expires, the body arrives.
+
+#### How the stand-ins get in
+
+Before a model runs, our build step rewrites the imports in the server code. `import ... from "node:fs"` then points to a small file where the "disk" is just an object in memory. The network, the AI engines, and the clock are swapped for stand-ins the same way.
+
+This happens before the checker gets the code, so it's the same for TLA-ts and for our own checker.
+
+#### Our models
+
+We have now translated 21 of the 26 TLA+ models [to TypeScript](https://github.com/nmamano/isomux/tree/main/formal/server-code).[^count] [^rest] They check many of the same properties, and a few new ones (e.g., for a failed write). We kept the TLA+ originals.
+
+[^count]: We have 32 TypeScript models because running real code is slower, so we split some big models into smaller ones.
+
+[^rest]: We didn't translate the other 5. For example, one checks our updater, which is a shell script.
+
+Writing and checking them exposed 25 bugs, all in areas that already had a TLA+ model. For example:
+
+- **Cancelled messages.** If you cancelled a queued message but saving the cancellation to disk failed, the agent could still get the message after a restart.
+- **Billing.** If a Hosted Isomux (Chapter 16) customer paid just before we turned off their unpaid server, the server would stay off.
+
+### Why the TLA+ models missed bugs
+
+- **Missing waits.** About half the time, the model had an operation as a single step, but the real code waits in the middle of it (e.g., for a file or the network), and something else can happen during the wait.
+- **Missing failures.** In about 10 cases, the model had no failed read or write, or no lost answer.
+
+TLA+ can express all of that, but someone has to think of it. In the real code, the `await` is already there.
+
+20 of the 25 bugs came up while an agent was still writing the model, before any checker ran.
+
+### Keeping them in step
+
+The TypeScript models don't duplicate the server's logic,[^mirror] but they still depend on it: they call its functions by name, and the stand-ins must behave like the real thing. So, a server change can still break a model. When that happens, the model usually fails loudly, and an agent can repair it in minutes.
+
+To ensure the models are still capable of catching bugs, we plant some: we have a list of small edits that break the server code (e.g., delete the line that marks a sign-in link as used). The build step applies one at a time, in memory, and the checker must find each one.
+
+[^mirror]: Some mirroring is still left. For example, a model may call the real functions, but mirror by hand the order in which the server calls them.
+
+### Why we wrote our own checker
+
+Our TS models run on [a small checker](https://github.com/nmamano/isomux/tree/main/formal/server-code/search) (3500 LoC) that our agents wrote. It can check the same models as TLA-ts.
+
+After experimenting with TLA-ts, they wrote their own for a few reasons:
+
+- Speed. Back then, TLA-ts took minutes on models that should take seconds. We reported the performance issues we found, and they're now fixed.
+- Avoid depending on external code, which we only run in a sandbox to protect against supply-chain attacks.
+- Adapt it to our needs. For example, our access rules run in [Cedar](https://www.cedarpolicy.com), which our checker can call directly and TLA-ts can't.
+
+Our checker does have more known blind spots than TLA-ts, so we rely on planted bugs to catch a check that wrongly passes.
+
+### Which one should you choose?
+
+The trade-off:
+
+- **TLA+ checks anything you can describe,** not just TS. TLC has been around for decades and can do huge searches: our largest one covers 107 million states. But the model is a mirror, so it can miss what the code really does.
+- **TLA-ts checks your real code.** There's (almost) no mirror to keep in step. But you have to write the stand-ins, and running real code is slow, so the checks are not as deep. It's also a new project, so it doesn't have the same credibility yet.
+- **Your own checker has the same trade-off as TLA-ts,** plus a checker to maintain. It makes sense when TLA-ts can't handle your code.
+
+In Isomux, TLA+ covers what isn't TypeScript (e.g., the updater is a shell script) and the big searches. The TypeScript models are for finding bugs in the server.[^small]
+
+If I started today with a TypeScript server, I'd start with TLA-ts, and add TLA+ for the most critical parts.
+
+[^small]: A small search already finds a lot: about 75% of bugs planted in our TLA+ models show up within the first 17,000 states.
